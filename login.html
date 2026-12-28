@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-container {
+            max-width: 420px;
+            margin: 70px auto;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .auth-container input {
+            margin-bottom: 14px;
+        }
+
+        .auth-container button {
+            width: 100%;
+        }
+
+        .auth-message {
+            margin-top: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card auth-container">
+        <h2>Campus Virtual Tour Login</h2>
+
+        <form id="loginForm" class="stack-form">
+            <label>
+                Email
+                <input type="email" id="email" required>
+            </label>
+
+            <label>
+                Password
+                <input type="password" id="password" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary">
+                Login
+            </button>
+        </form>
+
+        <p class="auth-message" id="message"></p>
+
+        <p style="text-align:center; margin-top:15px;">
+            Don't have an account?
+            <a href="signup.html">Signup</a>
+        </p>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+{
+  "campus": "Sir Syed CASE Institute of Technology, Sector B-17, Islamabad",
+  "demoNotice": "All faculty schedules, cabin numbers, and support requests are sample demo data.",
+  "locations": [
+    {
+      "id": "car-parking",
+      "name": "Car Parking (Outside Main Gate)",
+      "building": "Outdoor Zone",
+      "floor": "Ground Floor",
+      "category": "Entrance / Parking",
+      "floors": ["Outside Main Gate — Linear Zone"],
+      "description": "Long parking area for cars outside the main entrance.",
+      "sampleCoords": { "x": -11, "z": 27, "w": 12, "h": 0.6, "d": 5 }
+    },
+    {
+      "id": "main-gate",
+      "name": "Main Entry Gate",
+      "building": "Entrance Axis",
+      "floor": "Ground Floor",
+      "category": "Gate",
+      "floors": ["Front Entrance Axis"],
+      "description": "Primary campus entrance gate aligned with the central road and opposite the back gate.",
+      "sampleCoords": { "x": 0, "z": 23.5, "w": 7.5, "h": 3.4, "d": 2.2 }
+    },
+    {
+      "id": "bike-parking",
+      "name": "Bike Parking Area",
+      "building": "Outdoor Zone",
+      "floor": "Ground Floor",
+      "category": "Entrance / Parking",
+      "floors": ["Outside Main Gate — Opposite Side"],
+      "description": "Dedicated area for bikes beside the entrance gate.",
+      "sampleCoords": { "x": 11, "z": 27, "w": 10, "h": 0.6, "d": 5 }
+    },
+    {
+      "id": "left-garden",
+      "name": "Entrance Lawn & Flowers (Left)",
+      "building": "Outdoor Zone",
+      "floor": "Ground Floor",
+      "category": "Green Area",
+      "floors": ["Ground Floor"],
+      "description": "Small landscaped area with flowers and grass on the left side after entry.",
+      "sampleCoords": { "x": -8, "z": 15, "w": 7, "h": 0.4, "d": 6 }
+    },
+    {
+      "id": "main-block",
+      "name": "Main Block",
+      "building": "Main Block",
+      "floor": "Ground Floor, 1st Floor, 2nd Floor",
+      "category": "Academic Block",
+      "floors": [
+        "Ground Floor: G-01 to G-06, Cyber Lab, CS Lab, Washroom, Water Cooler, Faculty",
+        "1st Floor: Library, DLD Lab, System Lab, F-1 to F-4, Washroom, Faculty, Girls Common Room",
+        "2nd Floor: Classes up to S-4, Faculty, Washroom, FYP Room"
+      ],
+      "description": "Main academic block on the left side beyond the entrance lawn.",
+      "sampleCoords": { "x": -11, "z": 4, "w": 12, "h": 6.5, "d": 11 }
+    },
+    {
+      "id": "volleyball-area",
+      "name": "Volleyball Area",
+      "building": "Outdoor Sports",
+      "floor": "Ground Floor",
+      "category": "Sports",
+      "floors": ["Ground Floor"],
+      "description": "Volleyball court area on the right side aligned with the main block zone.",
+      "sampleCoords": { "x": 10, "z": 8, "w": 9, "h": 0.5, "d": 10 }
+    },
+    {
+      "id": "sitting-lawn",
+      "name": "Students Sitting Lawn",
+      "building": "Outdoor Zone",
+      "floor": "Ground Floor",
+      "category": "Green Area",
+      "floors": ["Ground Floor"],
+      "description": "Open lawn with flowers where students sit and relax.",
+      "sampleCoords": { "x": -10, "z": -10, "w": 13, "h": 0.4, "d": 12 }
+    },
+    {
+      "id": "football-ground",
+      "name": "Football Ground",
+      "building": "Outdoor Sports",
+      "floor": "Ground Floor",
+      "category": "Sports",
+      "floors": ["Outdoor Ground"],
+      "description": "Large football ground on the right side along the central road.",
+      "sampleCoords": { "x": 8, "z": -7, "w": 9, "h": 0.5, "d": 8 }
+    },
+    {
+      "id": "medical-admin-block",
+      "name": "Medical & Admin Block (Single Building)",
+      "building": "Medical & Admin Block",
+      "floor": "Ground Floor",
+      "category": "Academic & Administration",
+      "floors": [
+        "Medical Section (Left): CR-01, CR-02, AMHS Lab, Bio Lab, 1 Faculty Meeting Room",
+        "Admin Partition (Inside): VC Room, Exam Department, Student Affairs"
+      ],
+      "description": "Single-floor building partitioned inside between Medical labs/rooms and Admin offices on the left side.",
+      "sampleCoords": { "x": -11, "z": -23, "w": 15, "h": 3.5, "d": 8.5 }
+    },
+    {
+      "id": "back-gate",
+      "name": "Back Gate (Closed)",
+      "building": "Rear Axis",
+      "floor": "Ground Floor",
+      "category": "Gate",
+      "floors": ["Center Rear Axis"],
+      "description": "Closed back gate directly opposite the main entrance gate.",
+      "sampleCoords": { "x": 0, "z": -25, "w": 6, "h": 3.2, "d": 2.2 }
+    },
+    {
+      "id": "canteen",
+      "name": "Canteen",
+      "building": "Student Facility",
+      "floor": "Ground Floor",
+      "category": "Facility",
+      "floors": ["Ground Floor"],
+      "description": "Campus canteen located on the right side near the rear axis.",
+      "sampleCoords": { "x": 13, "z": -23, "w": 8.5, "h": 2.8, "d": 7.5 }
+    }
+  ],
+  "faculty": [
+    {
+      "id": "fac-1",
+      "name": "Ms. Sample Faculty A",
+      "cabin": "Cabin G-F1",
+      "building": "Main Block",
+      "floor": "Ground Floor",
+      "schedule": "Mon–Wed 10:00 AM – 12:00 PM (Demo)"
+    },
+    {
+      "id": "fac-2",
+      "name": "Mr. Sample Faculty B",
+      "cabin": "Cabin F-F2",
+      "building": "Main Block",
+      "floor": "1st Floor",
+      "schedule": "Tue–Thu 11:30 AM – 01:30 PM (Demo)"
+    },
+    {
+      "id": "fac-3",
+      "name": "Dr. Sample Faculty C",
+      "cabin": "Cabin S-F1",
+      "building": "Main Block",
+      "floor": "2nd Floor",
+      "schedule": "Mon & Fri 09:30 AM – 11:00 AM (Demo)"
+    },
+    {
+      "id": "fac-4",
+      "name": "Ms. Sample Faculty D",
+      "cabin": "Meeting Room M-01",
+      "building": "Medical & Admin Block",
+      "floor": "Ground Floor",
+      "schedule": "Wed–Thu 02:00 PM – 03:30 PM (Demo)"
+    }
+  ],
+  "supportRequests": [
+    {
+      "id": "REQ-101",
+      "room": "G-03",
+      "issueType": "Projector",
+      "description": "Sample ticket: HDMI cable not detecting laptop display.",
+      "status": "Open (Demo)",
+      "createdAt": "Demo Entry"
+    }
+  ]
+}

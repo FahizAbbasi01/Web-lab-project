@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Web-Based 3D Campus Virtual Tour and Operational Support System</title>
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <!-- Login Protection -->
+  <script src="./protect.js" defer></script>
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <div class="brand">
+      <div class="brand-badge">SC</div>
+
+      <div>
+        <h1>
+          Web-Based 3D Campus Virtual Tour &amp; Operational Support System
+        </h1>
+
+        <p class="subtitle">
+          Sir Syed CASE Institute of Technology, Sector B-17, Islamabad
+          <span class="demo-pill">Demo Data</span>
+        </p>
+
+        <p class="subtitle">
+          Welcome, <strong id="loggedInUser">User</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <form id="searchForm" class="search-form" autocomplete="off">
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search classrooms, labs, faculty, admin, canteen..."
+        aria-label="Search campus locations"
+      />
+
+      <button type="submit" class="btn btn-primary">
+        Search
+      </button>
+
+    </form>
+
+    <!-- Logout -->
+    <button
+      type="button"
+      id="logoutBtn"
+      class="btn btn-secondary"
+    >
+      Logout
+    </button>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+
+    <div
+      id="searchResults"
+      class="search-results"
+      aria-live="polite"
+    ></div>
+
+    <!-- 3D MAP SECTION -->
+    <section class="top-grid" id="map-section">
+
+      <div class="card map-card">
+
+        <div class="card-header">
+
+          <div>
+            <h2>3D Campus Map</h2>
+            <span class="badge-soft">Interactive 3D View</span>
+          </div>
+
+          <div class="floor-nav" role="group" aria-label="Floor navigation">
+
+            <button type="button" class="btn btn-chip active" data-floor="all">
+              All Floors
+            </button>
+
+            <button type="button" class="btn btn-chip" data-floor="Ground Floor">
+              Ground Floor
+            </button>
+
+            <button type="button" class="btn btn-chip" data-floor="1st Floor">
+              1st Floor
+            </button>
+
+            <button type="button" class="btn btn-chip" data-floor="2nd Floor">
+              2nd Floor
+            </button>
+
+          </div>
+        </div>
+
+        <!-- ROUTE BAR -->
+        <div class="route-bar">
+
+          <select id="startSelect" aria-label="Start location">
+            <option value="">From (Start)</option>
+          </select>
+
+          <select id="endSelect" aria-label="Destination location">
+            <option value="">To (Destination)</option>
+          </select>
+
+          <button type="button" id="routeBtn" class="btn btn-primary">
+            Show Route
+          </button>
+
+          <button type="button" id="resetRouteBtn" class="btn btn-secondary">
+            Reset
+          </button>
+
+          <button type="button" id="resetViewBtn" class="btn btn-secondary">
+            Reset View
+          </button>
+
+          <button
+            type="button"
+            id="darkModeBtn"
+            class="icon-btn"
+            aria-label="Switch to dark mode"
+            title="Switch to dark mode"
+            aria-pressed="false"
+          >
+            <span id="darkModeIcon" aria-hidden="true"></span>
+          </button>
+
+        </div>
+
+        <!-- 3D MAP -->
+        <div id="campusMap" class="campus-map"></div>
+
+      </div>
+
+      <!-- LOCATION DETAILS -->
+      <aside class="card details-card">
+
+        <h2>Location Details</h2>
+
+        <div id="locationDetails" class="details-body">
+
+          <p class="muted">
+            Select a building on the 3D map, search a location,
+            or click a directory item to view building, floor,
+            and description.
+          </p>
+
+        </div>
+
+        <div
+          id="routeInstructions"
+          class="route-instructions"
+          hidden
+        ></div>
+
+      </aside>
+
+    </section>
+
+    <!-- DIRECTORY AND FACULTY -->
+    <section class="two-col-grid">
+
+      <!-- CAMPUS DIRECTORY -->
+      <div class="card">
+
+        <div class="card-header">
+          <h2>Campus Directory</h2>
+          <span class="demo-pill">Demo Data</span>
+        </div>
+
+        <div id="directoryFilters" class="chip-row"></div>
+
+        <div id="campusDirectory" class="directory-list"></div>
+
+      </div>
+
+      <!-- FACULTY SEARCH -->
+      <div class="card">
+
+        <div class="card-header">
+          <h2>Faculty Cabin Search</h2>
+          <span class="demo-pill">Database</span>
+        </div>
+
+        <input
+          type="text"
+          id="facultySearchInput"
+          class="field-input"
+          placeholder="Search faculty name, cabin, or floor..."
+          aria-label="Search faculty cabins"
+        />
+
+        <p class="helper-note">
+    Search faculty by name, cabin, department, or floor.
+</p>
+
+        <div id="facultyList" class="directory-list"></div>
+
+      </div>
+
+    </section>
+
+    <!-- SUPPORT REQUEST AND ADMIN -->
+    <section class="two-col-grid">
+
+      <!-- SUPPORT REQUEST -->
+      <div class="card">
+
+        <div class="card-header">
+          <h2>Quick Media Support Request</h2>
+          <span class="demo-pill">Demo Queue</span>
+        </div>
+
+        <form id="supportForm" class="stack-form">
+
+          <label>
+            Room Number
+
+            <input
+              type="text"
+              id="supportRoom"
+              required
+              placeholder="e.g., G-03, CR-01"
+            />
+          </label>
+
+          <label>
+            Issue Type
+
+            <select id="supportType" required>
+
+              <option value="Projector">Projector</option>
+              <option value="Internet">Internet</option>
+              <option value="Computer">Computer</option>
+              <option value="Other">Other</option>
+
+            </select>
+          </label>
+
+          <label>
+            Description
+
+            <textarea
+              id="supportDesc"
+              rows="3"
+              required
+              placeholder="Describe the issue..."
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">
+            Submit Support Request
+          </button>
+
+          <div
+            id="supportFeedback"
+            class="support-status"
+            aria-live="polite"
+            hidden
+          ></div>
+
+        </form>
+
+      </div>
+
+      <!-- ADMIN DASHBOARD -->
+      <!-- ADMIN DASHBOARD -->
+<div class="card" id="adminDashboardCard" hidden>
+
+        <div class="card-header">
+
+          <h2>Admin Dashboard</h2>
+
+          <button
+            type="button"
+            id="toggleAdminBtn"
+            class="btn btn-secondary btn-sm"
+          >
+            Open Admin Panel
+          </button>
+
+        </div>
+
+        <p class="helper-note">
+          Demo data only — changes save to browser localStorage.
+        </p>
+
+        <div id="adminPanel" hidden>
+
+          <div class="admin-tabs">
+
+            <button
+              type="button"
+              class="btn btn-chip active"
+              data-tab="adminLocations"
+            >
+              Locations
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-chip"
+              data-tab="adminFaculty"
+            >
+              Faculty
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-chip"
+              data-tab="adminRequests"
+            >
+              Requests
+            </button>
+
+          </div>
+
+          <!-- ADMIN LOCATIONS -->
+          <div id="adminLocations" class="admin-tab-pane">
+
+            <form id="adminLocationForm" class="inline-form">
+
+              <input
+                type="text"
+                id="adminLocName"
+                placeholder="Location name"
+                required
+              />
+
+              <input
+                type="text"
+                id="adminLocBuilding"
+                placeholder="Building"
+                required
+              />
+
+              <input
+                type="text"
+                id="adminLocFloor"
+                placeholder="Floor (e.g. 1st Floor)"
+                required
+              />
+
+              <input
+                type="text"
+                id="adminLocCategory"
+                placeholder="Category"
+                required
+              />
+
+              <input
+                type="text"
+                id="adminLocDesc"
+                placeholder="Short description"
+                required
+              />
+
+              <button type="submit" class="btn btn-primary btn-sm">
+                Add Location
+              </button>
+
+            </form>
+
+            <div id="adminLocationsList" class="admin-list"></div>
+
+          </div>
+
+          <!-- ADMIN FACULTY -->
+          
+<!-- ADMIN FACULTY -->
+<div id="adminFaculty" class="admin-tab-pane" hidden>
+
+    <h3>Manage Faculty</h3>
+
+    <form id="adminFacultyForm" class="inline-form">
+
+        <input type="text" id="adminFacName"
+            placeholder="Faculty name" required>
+
+        <input type="text" id="adminFacDesignation"
+            placeholder="Designation" required>
+
+        <input type="text" id="adminFacDepartment"
+            placeholder="Department" required>
+
+        <input type="text" id="adminFacBuilding"
+            placeholder="Building" required>
+
+        <input type="text" id="adminFacFloor"
+            placeholder="Floor" required>
+
+        <input type="text" id="adminFacCabin"
+            placeholder="Cabin number" required>
+
+        <input type="email" id="adminFacEmail"
+            placeholder="Email (optional)">
+
+        <input type="text" id="adminFacSchedule"
+            placeholder="Office schedule (demo)" required>
+
+        <button type="submit" class="btn btn-primary btn-sm"
+            id="adminFacSubmitBtn">
+            Add Faculty
+        </button>
+
+        <button type="button" id="cancelFacultyEdit"
+            class="btn btn-secondary btn-sm" hidden>
+            Cancel Edit
+        </button>
+
+    </form>
+
+    <div id="adminFacultyMessage"></div>
+
+    <div id="adminFacultyList" class="admin-list"></div>
+
+</div>
+
+          <!-- ADMIN REQUESTS -->
+          <div id="adminRequests" class="admin-tab-pane" hidden>
+
+            <div id="adminRequestsList" class="admin-list"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <p>
+      Sir Syed CASE Institute of Technology —
+      Web-Based 3D Campus Virtual Tour &amp;
+      Operational Support System (Demo Build).
+    </p>
+
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script type="module" src="./map3d.js"></script>
+  <script src="./script.js"></script>
+  <script src="./logout.js"></script>
+
+</body>
+</html>
